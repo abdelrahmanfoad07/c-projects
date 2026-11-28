@@ -1,56 +1,34 @@
-
 #include <stdio.h>
-
-
+#include <stdlib.h>
+#include <time.h>
 int main(void) {
-    double x;
-    double y;
-    double result;
-    char op;
+    int guess = 0 , secret = 0 , tries = 0;
 
-    printf("Enter the first numeber");
-    scanf("%lf", &x);
-    printf("Enter the second numeber");
-    scanf("%lf", &y);
+    srand(time(NULL));
+     secret = rand() % 100 + 1;
+    while (guess != secret) {
+        printf("Guess a number between 1 to 100 \n");
+        scanf("%d", &guess);
+        tries++;
+        printf("you typed %d \n", guess);
 
-
-
-
-    printf("Enter the operator ");
+        if (guess > secret) {
+            printf("Too High \n");
 
 
 
-    scanf(" %c",&op);
-    if (op == '+') {
-        result = x + y;
-        printf("The result is %lf", result);
-    } else if (op == '-') {
-        result = x-y ;
-        printf("The result is %lf", result);
-    }
-    else if (op == '*') {
-        result = x*y;
-        printf("The result is %lf", result);
-    }
-    else if (op == '/') {
-        result = x/y;
-        if (y==0) {
-            printf("wrong input");
+        }
+        else if (guess < secret) {
+            printf("Too Low \n");
         }
         else {
-            printf("The result is %lf", result);
+            printf("You got it in %d tries\n", tries);
         }
     }
-    else {
-        printf("Wrong operator");
-    }
-
-
-
-
 
 
 
 
     return 0;
+
 }
